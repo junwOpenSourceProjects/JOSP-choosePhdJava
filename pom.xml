@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.5</version>
+        <version>4.2.1</version>
         <relativePath/>
     </parent>
 
@@ -19,14 +19,20 @@
     <description>PhD/Graduate School Ranking &amp; Selection Platform</description>
 
     <properties>
-        <java.version>21</java.version>
-        <mybatis-plus.version>3.5.9</mybatis-plus.version>
-        <flyway.version>10.20.1</flyway.version>
-        <jjwt.version>0.12.6</jjwt.version>
-        <commons-csv.version>1.11.0</commons-csv.version>
-        <hutool.version>5.8.36</hutool.version>
+        <java.version>25</java.version>
+        <mybatis-plus.version>3.5.19</mybatis-plus.version>
+        <jjwt.version>0.13.0</jjwt.version>
+        <commons-csv.version>1.14.1</commons-csv.version>
+        <hutool.version>5.8.48</hutool.version>
         <bucket4j.version>8.10.1</bucket4j.version>
-    </properties>
+    
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <lombok.version>1.18.48</lombok.version>
+        <jackson-2-bom.version>2.23.1</jackson-2-bom.version>
+        <jackson-bom.version>3.3.1</jackson-bom.version>
+        <netty.version>4.2.22.Final</netty.version>
+        <selenium.version>4.55.0</selenium.version></properties>
 
     <dependencies>
         <!-- Spring Boot Starters -->
@@ -50,13 +56,13 @@
         <!-- MyBatis-Plus -->
         <dependency>
             <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
-            <version>${mybatis-plus.version}</version>
+            <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+            <version>3.5.19</version>
         </dependency>
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-jsqlparser</artifactId>
-            <version>${mybatis-plus.version}</version>
+            <version>3.5.19</version>
         </dependency>
 
         <!-- Database -->
@@ -78,18 +84,18 @@
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-api</artifactId>
-            <version>${jjwt.version}</version>
+            <version>0.13.0</version>
         </dependency>
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-impl</artifactId>
-            <version>${jjwt.version}</version>
+            <version>0.13.0</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-jackson</artifactId>
-            <version>${jjwt.version}</version>
+            <version>0.13.0</version>
             <scope>runtime</scope>
         </dependency>
 
@@ -97,19 +103,19 @@
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-csv</artifactId>
-            <version>${commons-csv.version}</version>
+            <version>1.14.1</version>
         </dependency>
         <dependency>
             <groupId>cn.hutool</groupId>
             <artifactId>hutool-all</artifactId>
-            <version>${hutool.version}</version>
+            <version>5.8.48</version>
         </dependency>
 
         <!-- OpenAPI -->
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>2.6.0</version>
+            <version>3.3.0</version>
         </dependency>
 
         <!-- Test -->
@@ -128,7 +134,18 @@
             <artifactId>bucket4j-core</artifactId>
             <version>${bucket4j.version}</version>
         </dependency>
-    </dependencies>
+    
+		<dependency>
+			<groupId>com.baomidou</groupId>
+			<artifactId>mybatis-plus-spring</artifactId>
+			<version>3.5.19</version>
+		</dependency>
+	
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-jackson2</artifactId>
+		</dependency>
+	</dependencies>
 
     <build>
         <plugins>
@@ -137,6 +154,26 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
 
             </plugin>
-        </plugins>
+        			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-enforcer-plugin</artifactId>
+				<version>3.7.0</version>
+				<executions>
+					<execution>
+						<id>check-dependency-convergence</id>
+						<phase>validate</phase>
+						<goals>
+							<goal>enforce</goal>
+						</goals>
+						<configuration>
+							<rules>
+								<dependencyConvergence />
+								<requireUpperBoundDeps />
+							</rules>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
     </build>
 </project>

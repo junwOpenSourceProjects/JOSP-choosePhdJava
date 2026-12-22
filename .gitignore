@@ -12,3 +12,5 @@ target/
 
 application-local.yml
 application-dev-local.yml
+*.pid
+dependency-reduced-pom.xml
