@@ -50,7 +50,7 @@ public class UniversityController {
         try {
             String token = authHeader.substring(7);
             if (!jwtService.validateToken(token)) return "free";
-            io.jsonwebtoken.Claims claims = jwtService.parseToken(token);
+            com.choosephd.security.TokenClaims claims = jwtService.parseToken(token);
             if ("ROLE_ADMIN".equals(claims.get("role", String.class))) return "premium";
             String m = claims.get("membership", String.class);
             return m != null ? m : "free";

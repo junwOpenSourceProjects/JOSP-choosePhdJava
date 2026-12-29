@@ -2,7 +2,7 @@ package com.choosephd.security;
 
 import com.choosephd.common.ApiResult;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.jsonwebtoken.Claims;
+import com.choosephd.security.TokenClaims;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
@@ -42,7 +42,7 @@ public class AuthInterceptor implements HandlerInterceptor {
             return false;
         }
         String token = authHeader.substring(7);
-        Claims claims;
+        TokenClaims claims;
         try {
             if (!jwtService.validateToken(token)) {
                 writeUnauthorized(response, "token 无效或已过期");

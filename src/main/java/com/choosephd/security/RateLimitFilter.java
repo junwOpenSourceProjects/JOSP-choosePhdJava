@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.bucket4j.Bandwidth;
 import io.github.bucket4j.Bucket;
 import io.github.bucket4j.ConsumptionProbe;
-import io.jsonwebtoken.Claims;
+import com.choosephd.security.TokenClaims;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -190,7 +190,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         try {
             String token = authHeader.substring(7);
             if (!jwtService.validateToken(token)) return null;
-            Claims claims = jwtService.parseToken(token);
+            TokenClaims claims = jwtService.parseToken(token);
             Long userId = Long.valueOf(claims.getSubject());
 
             // 检查账号创建时间：< 24h → 新号观察期

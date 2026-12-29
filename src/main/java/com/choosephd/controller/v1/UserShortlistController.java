@@ -10,7 +10,7 @@ import com.choosephd.repository.ExportLogMapper;
 import com.choosephd.repository.RankingEntryMapper;
 import com.choosephd.security.JwtService;
 import com.choosephd.service.UserShortlistService;
-import io.jsonwebtoken.Claims;
+import com.choosephd.security.TokenClaims;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpHeaders;
@@ -148,7 +148,7 @@ public class UserShortlistController {
         try {
             String token = h.substring(7);
             if (!jwtService.validateToken(token)) return "free";
-            Claims claims = jwtService.parseToken(token);
+            TokenClaims claims = jwtService.parseToken(token);
             if ("ROLE_ADMIN".equals(claims.get("role", String.class))) return "premium";
             String m = claims.get("membership", String.class);
             return m != null ? m : "free";

@@ -2,7 +2,7 @@ package com.choosephd.controller.v1;
 
 import com.choosephd.common.ApiResult;
 import com.choosephd.security.JwtService;
-import io.jsonwebtoken.Claims;
+import com.choosephd.security.TokenClaims;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,7 +31,7 @@ public class UsageController {
             try {
                 String token = authHeader.substring(7);
                 if (jwtService.validateToken(token)) {
-                    Claims claims = jwtService.parseToken(token);
+                    TokenClaims claims = jwtService.parseToken(token);
                     if ("ROLE_ADMIN".equals(claims.get("role", String.class))) {
                         membership = "premium";
                     } else {
