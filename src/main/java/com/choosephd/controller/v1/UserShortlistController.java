@@ -149,6 +149,7 @@ public class UserShortlistController {
             String token = h.substring(7);
             if (!jwtService.validateToken(token)) return "free";
             Claims claims = jwtService.parseToken(token);
+            if ("ROLE_ADMIN".equals(claims.get("role", String.class))) return "premium";
             String m = claims.get("membership", String.class);
             return m != null ? m : "free";
         } catch (Exception e) {

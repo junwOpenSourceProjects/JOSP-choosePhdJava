@@ -95,6 +95,17 @@ public class DataImportService {
         }
     }
 
+    /**
+     * 启动时库中已有排名数据、跳过自动导入时调用：重置进度为 IDLE 并同步到 Redis，
+     * 避免此前残留的 FAILED 状态一直显示在后台导入页。
+     */
+    public void markStartupSkipped(long existingCount) {
+        resetProgress();
+        progress.setStatus("IDLE");
+        progress.setMessage("Ranking entries already exist: " + existingCount + ", startup import skipped");
+        writeRedisProgress();
+    }
+
     private void resetProgress() {
         progress.setStatus("IDLE");
         progress.setStartedAt(null);

@@ -24,6 +24,7 @@ public class ImportStartupRunner implements CommandLineRunner {
         long count = rankingEntryMapper.selectCount(null);
         if (count > 0) {
             log.info("Ranking entries already exist: {}, skip startup import", count);
+            dataImportService.markStartupSkipped(count);
             return;
         }
         log.info("No ranking entries found, starting data import...");

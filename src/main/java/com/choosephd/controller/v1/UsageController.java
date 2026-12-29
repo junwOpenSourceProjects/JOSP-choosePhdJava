@@ -32,8 +32,12 @@ public class UsageController {
                 String token = authHeader.substring(7);
                 if (jwtService.validateToken(token)) {
                     Claims claims = jwtService.parseToken(token);
-                    membership = claims.get("membership", String.class);
-                    if (membership == null) membership = "free";
+                    if ("ROLE_ADMIN".equals(claims.get("role", String.class))) {
+                        membership = "premium";
+                    } else {
+                        membership = claims.get("membership", String.class);
+                        if (membership == null) membership = "free";
+                    }
                 }
             } catch (Exception ignored) {
             }

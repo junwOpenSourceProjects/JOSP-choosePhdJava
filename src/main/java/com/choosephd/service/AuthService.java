@@ -93,7 +93,10 @@ public class AuthService {
     }
 
     private UserInfo toUserInfo(UserAccount user) {
-        String m = user.getMembership();
-        return new UserInfo(user.getId(), user.getUsername(), user.getRole(), m != null ? m : "free");
+        // 管理员默认展示高级版权益，数据库原字段不改写
+        String m = "ROLE_ADMIN".equals(user.getRole())
+                ? "premium"
+                : (user.getMembership() != null ? user.getMembership() : "free");
+        return new UserInfo(user.getId(), user.getUsername(), user.getRole(), m);
     }
 }

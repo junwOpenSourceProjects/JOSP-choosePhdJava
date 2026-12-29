@@ -50,7 +50,9 @@ public class UniversityController {
         try {
             String token = authHeader.substring(7);
             if (!jwtService.validateToken(token)) return "free";
-            String m = jwtService.parseToken(token).get("membership", String.class);
+            io.jsonwebtoken.Claims claims = jwtService.parseToken(token);
+            if ("ROLE_ADMIN".equals(claims.get("role", String.class))) return "premium";
+            String m = claims.get("membership", String.class);
             return m != null ? m : "free";
         } catch (Exception e) {
             return "free";
@@ -108,7 +110,7 @@ public class UniversityController {
         }
         PageResult<RankingEntryVo> result = universityService.listUniversityRankings(urlId, sourceId, year, overallOnly, query);
         if (!isPaid2) {
-            maskRankingsForGuest(result.getList());
+            maskRankingsForGuest(result.getList(), result.getPage(), result.getSize());
         }
         return ApiResult.ok(result);
     }
@@ -131,14 +133,16 @@ public class UniversityController {
 
     /**
      * 未登录/免费用户 mask 排行榜列表。
-     * 前 10 名保留完整数据 + 按年精度；10 名之后 5 年精度降级 + mask。
+     * 全局前 10 行保留完整数据；其后仅 5 的倍数年保留年份可见，其余降级 mask。
+     * 使用分页全局偏移计算位置，避免第 2 页起重新从第 1 行计数而绕过脱敏。
      */
-    private void maskRankingsForGuest(List<RankingEntryVo> list) {
+    private void maskRankingsForGuest(List<RankingEntryVo> list, long page, long size) {
         if (list == null) return;
-        int pos = 0;
+        long offset = (Math.max(1L, page) - 1L) * Math.max(1L, size);
+        long pos = 0;
         for (RankingEntryVo entry : list) {
             pos++;
-            if (pos <= 10) continue; // Top 10 完整可见
+            if (offset + pos <= 10L) continue; // 全局前 10 行完整可见
             // 10 名之后：5 年精度降级
             if (entry.getYear() != null && entry.getYear() % 5 != 0) {
                 entry.setRankValue(-1);

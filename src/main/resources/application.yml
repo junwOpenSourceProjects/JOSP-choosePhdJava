@@ -45,7 +45,7 @@ choosephd:
     secret: choosephd-local-jwt-secret-key-change-in-production
     expiration: 604800000 # 7 days
   data:
-    raw-dir: /Users/junw/Desktop/ranking_data 备份 2
+    raw-dir: ${CHOOSEPHD_RAW_DIR:/Users/junw/Documents/kimi/workspace/ranking_data}
   admin:
     username: admin
     password: admin

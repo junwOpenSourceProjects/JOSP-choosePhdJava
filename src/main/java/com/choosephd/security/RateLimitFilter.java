@@ -203,6 +203,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
             String membership = claims.get("membership", String.class);
             if (membership == null) membership = "free";
+            if ("ROLE_ADMIN".equals(claims.get("role", String.class))) membership = "premium";
 
             return new UserJwtInfo(userId, isNew, membership);
         } catch (Exception e) {

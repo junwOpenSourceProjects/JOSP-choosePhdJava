@@ -49,7 +49,9 @@ public class JwtService {
         if (createdAt != null) {
             builder.claim("createdAt", createdAt.toString());
         }
-        builder.claim("membership", membership);
+        // ROLE_ADMIN 默认享有高级版权益，避免后台账号看到付费墙
+        String effectiveMembership = "ROLE_ADMIN".equals(role) ? "premium" : membership;
+        builder.claim("membership", effectiveMembership);
         return builder.signWith(key).compact();
     }
 
