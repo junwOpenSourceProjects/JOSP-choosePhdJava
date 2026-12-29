@@ -1,0 +1,24 @@
+# Dependabot 自动更新配置
+# 说明：
+# 1. 安全漏洞修复由 GitHub Security 触发，不受下方 schedule 限制，发现新漏洞会立即单独提 PR。
+# 2. 日常 minor/patch 依赖更新每周一上午汇总为分组 PR；主版本升级单独提 PR 供评估。
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 10
+    rebase-strategy: auto
+    commit-message:
+      prefix: "chore(deps)"
+      include: scope
+    groups:
+      minor-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
